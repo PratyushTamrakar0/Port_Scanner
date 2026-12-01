@@ -29,16 +29,37 @@ def scan_port(target,port,timeout=1):
         return port, "ERROR", "Connection error"
 
 
-    ## scan single port
-    def scan_single_port(target, port):
-        print(f"\n[*] Scanning {target} on port {port}...")
-        print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+ ## scan single port
+def scan_single_port(target, port):
+    print(f"\n[*] Scanning {target} on port {port}...")
+    print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
+    port_num, status, service = scan_port(target, port)
+
+    if status == "OPEN":
+        print(f"[+] Port {port_num}/{service}: {status}")
+    elif status == "CLOSED":
+        print(f"[-] Port {port_num}/{service}: {status}")
+    else:
+        print(f"[!] Port {port_num}: {status} - {service}")
+
+## scan multiple ports 
+def scan_multiple_ports(target, port):
+    print(f"\n[*] Scanning {target} on {len(ports)} ports...")
+    print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print("-" * 50)
+
+    open_ports = []
+    closed_ports = []
+
+    for port in ports:
         port_num, status, service = scan_port(target, port)
 
         if status == "OPEN":
             print(f"[+] Port {port_num}/{service}: {status}")
+            open_ports.append((port_num, service))
         elif status == "CLOSED":
             print(f"[-] Port {port_num}/{service}: {status}")
+            closed_ports.append(port_num)
         else:
             print(f"[!] Port {port_num}: {status} - {service}")
