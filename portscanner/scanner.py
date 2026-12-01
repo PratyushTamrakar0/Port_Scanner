@@ -63,3 +63,21 @@ def scan_multiple_ports(target, port):
             closed_ports.append(port_num)
         else:
             print(f"[!] Port {port_num}: {status} - {service}")
+
+    #Display summary
+    print("-" * 50)
+    print(f"\n[*] Scan completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"[*] Total ports scanned: {len(ports)}")
+    print(f"[*] Open ports: {len(open_ports)}")
+    print(f"[*] Closed ports: {len(closed_ports)}")
+
+    if open_ports:
+        print("\n[+] Open ports found:")
+        for port, service in open_ports:
+            print(f"    {port}/{service}")
+
+def scan_common_ports(target):
+    ##Scan common ports
+    ports = list(COMMON_PORTS.keys())
+    print(f"\n[*] Scanning common ports on {target}...")
+    scan_multiple_ports(target, ports)
