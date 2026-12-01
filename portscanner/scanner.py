@@ -27,3 +27,18 @@ def scan_port(target,port,timeout=1):
         return port, "ERROR", "Hostname resolution failed"
     except socket.error:
         return port, "ERROR", "Connection error"
+
+
+    ## scan single port
+    def scan_single_port(target, port):
+        print(f"\n[*] Scanning {target} on port {port}...")
+        print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+        port_num, status, service = scan_port(target, port)
+
+        if status == "OPEN":
+            print(f"[+] Port {port_num}/{service}: {status}")
+        elif status == "CLOSED":
+            print(f"[-] Port {port_num}/{service}: {status}")
+        else:
+            print(f"[!] Port {port_num}: {status} - {service}")
