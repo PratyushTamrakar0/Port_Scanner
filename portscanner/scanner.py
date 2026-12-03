@@ -4,23 +4,15 @@ from datetime import datetime
 from .services import COMMON_PORTS
 
 
-def scan_port(target,port,timeout=1):
-    """Scans single port and returns tuple(port,status,service)"""
-
+def scan_port(target, port, timeout=1):
+    """Scans single port and returns tuple (port, status, service)"""
     try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(timeout)
-
-        result = sock.connect_ex((target, port))
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.settimeout(timeout)
+            result = sock.connect_ex((target, port))
 
         service = COMMON_PORTS.get(port, "unknown")
-
-        if(result==0):
-            status="OPEN"
-        else:
-            status= "CLOSED"
-
-        sock.close()
+        status = "OPEN" if result == 0 else "CLOSED"
         return port, status, service
 
     except socket.gaierror:
@@ -29,7 +21,7 @@ def scan_port(target,port,timeout=1):
         return port, "ERROR", "Connection error"
 
 
- ## scan single port
+## scan single port
 def scan_single_port(target, port):
     print(f"\n[*] Scanning {target} on port {port}...")
     print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -43,8 +35,9 @@ def scan_single_port(target, port):
     else:
         print(f"[!] Port {port_num}: {status} - {service}")
 
-## scan multiple ports 
-def scan_multiple_ports(target, port):
+
+## scan multiple ports
+def scan_multiple_ports(target, ports):          # <-- fixed: "ports"
     print(f"\n[*] Scanning {target} on {len(ports)} ports...")
     print(f"[*] Scan started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("-" * 50)
@@ -64,7 +57,7 @@ def scan_multiple_ports(target, port):
         else:
             print(f"[!] Port {port_num}: {status} - {service}")
 
-    #Display summary
+    # Display summary
     print("-" * 50)
     print(f"\n[*] Scan completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"[*] Total ports scanned: {len(ports)}")
@@ -76,8 +69,9 @@ def scan_multiple_ports(target, port):
         for port, service in open_ports:
             print(f"    {port}/{service}")
 
+
+## scan common ports
 def scan_common_ports(target):
-    ##Scan common ports
     ports = list(COMMON_PORTS.keys())
     print(f"\n[*] Scanning common ports on {target}...")
     scan_multiple_ports(target, ports)
