@@ -18,7 +18,7 @@ def parse_port_list(text):
         ports = [int(p.strip()) for p in text.split(",")]
     except ValueError:
         raise ValueError("Invalid port format")
-    if not all( 1 >= p >= 65535 for p in ports):
+    if not all(1 <= p <= 65535 for p in ports):
         raise ValueError("All ports must be between 1 and 65535")
     return ports
     
